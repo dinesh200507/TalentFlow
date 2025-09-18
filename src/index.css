@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --tf-cursor-size: 10px;
+  --tf-cursor-color: 20, 20, 20; /* r,g,b */
+  --tf-cursor-interactive-size: 28px;
+  --tf-cursor-interactive-color: 31, 41, 55; /* gray-800 */
+  --tf-cursor-opacity: 0.8;
+  --tf-cursor-blur: 0px;
+  --tf-ripple-color: 59, 130, 246; /* blue-500 */
+}
+
+.has-custom-cursor body, .has-custom-cursor * {
+  cursor: none !important;
+}
+
+/* Ensure interactive elements can be clicked even with absolute overlays */
+.pointer-events-auto { pointer-events: auto; }
+
+.tf-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: var(--tf-cursor-size);
+  height: var(--tf-cursor-size);
+  background: rgba(var(--tf-cursor-color), var(--tf-cursor-opacity));
+  border-radius: 9999px;
+  transform: translate3d(-100px, -100px, 0);
+  pointer-events: none;
+  mix-blend-mode: normal;
+  z-index: 9999;
+  box-shadow: 0 0 0 var(--tf-cursor-blur) rgba(var(--tf-cursor-color), 0.2);
+  transition: width 120ms ease, height 120ms ease, background 120ms ease, opacity 120ms ease;
+}
+
+.tf-cursor--hidden {
+  opacity: 0;
+}
+
+.tf-cursor--visible {
+  opacity: 1;
+}
+
+.tf-cursor--interactive {
+  width: var(--tf-cursor-interactive-size);
+  height: var(--tf-cursor-interactive-size);
+  background: rgba(var(--tf-cursor-interactive-color), 0.15);
+  box-shadow: 0 0 0 2px rgba(var(--tf-cursor-interactive-color), 0.5) inset;
+}
+
+.tf-ripple {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  pointer-events: none;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  background: rgba(var(--tf-ripple-color), 0.25);
+  border: 1px solid rgba(var(--tf-ripple-color), 0.6);
+  z-index: 9998;
+  animation: tf-ripple 420ms ease-out forwards;
+}
+
+@keyframes tf-ripple {
+  0% {
+    opacity: 0.7;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  80% {
+    opacity: 0.25;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(7);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tf-cursor {
+    transition: none;
+  }
+  .tf-ripple {
+    animation-duration: 0ms;
+    opacity: 0;
+  }
+}
